@@ -51,6 +51,7 @@ Confirmed working for **Norway, Sweden and Denmark**.
 - Your own **Posten** or **Bring** consumer account (Vipps or phone-number login) — Posten Bring is active in **Norway, Sweden and Denmark**. Not Finland: Bring is no longer active there.
 - A desktop browser with developer tools, to complete the one-time sign-in (see [Configuration](#configuration))
 
+<!-- ha-marketplace:exclude-start -->
 ## Installation
 
 ### Marketplace (recommended)
@@ -65,6 +66,7 @@ Or click the button below to open it directly in the Marketplace:
 ### Manual
 
 Copy `custom_components/posten_bring` into your `config/custom_components/` folder and restart Home Assistant.
+<!-- ha-marketplace:exclude-end -->
 
 ## Configuration
 
