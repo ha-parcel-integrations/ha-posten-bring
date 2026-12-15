@@ -96,7 +96,7 @@ REDIRECT_URL_DOCS_URL = (
 )
 
 # Requests to the token endpoint must set some header set or the request is
-# rejected outright by the gateway (mirrors the DHL DE precedent) — kept as a
+# rejected outright by the gateway — kept as a
 # constant so it stays in one place if it ever needs adjusting.
 TOKEN_HEADERS = {
     "Accept": "application/json",

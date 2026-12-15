@@ -59,8 +59,8 @@ here; this file is HA-integration decisions only.
 **OAuth, not a form login.** The config flow builds an authorization URL
 (`api.py`'s `build_authorization_url`) with a fresh, per-flow `state`, shows
 it, and asks the user to paste back the complete `posten://…`/`bring://…`
-redirect their browser could not open — the same browser-paste shape as
-`ha-dhl`'s DE flow, adapted for this carrier's specifics:
+redirect their browser could not open — a browser-paste flow
+with these specifics:
 
 - **No PKCE.** The token endpoint rejects a public-client (no-secret) request
   regardless of PKCE. Every token-endpoint call (initial exchange and
@@ -150,8 +150,7 @@ a collected parcel keeps `pickup` through its `ready_for_pick_up` event (mapped
 to `at_pickup_point` for this check only; `history[].status` stays `None`) but
 has no `pickup_point` unless the block survives.
 
-**Incoming and outgoing come from the same inbox call.** Unlike `ha-dhl-nl`
-(a second sent-shipments endpoint) this carrier's single
+**Incoming and outgoing come from the same inbox call.** The single
 `POST parcel-api/v1/parcel` response already carries both directions via the
 `direction` field (`receive`/`send`); `coordinator.py` splits one fetched
 list into `data`/`delivered` (incoming) and `outgoing`/`delivered_outgoing`
