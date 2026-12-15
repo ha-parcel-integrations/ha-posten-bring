@@ -61,6 +61,13 @@ def active_parcel(number: str = ACTIVE_NUMBER) -> dict:
     }
 
 
+def named_parcel(number: str = ACTIVE_NUMBER) -> dict:
+    """An "underway" parcel the user gave a name in the Posten/Bring app."""
+    parcel = active_parcel(number)
+    parcel["userChosenName"] = "Birthday present"
+    return parcel
+
+
 def pickup_parcel(number: str = PICKUP_NUMBER) -> dict:
     """A "collectable" parcel waiting at a pickup point."""
     parcel = active_parcel(number)

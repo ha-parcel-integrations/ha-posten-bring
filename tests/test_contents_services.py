@@ -26,6 +26,7 @@ from .payloads import (
     OUTGOING_NUMBER,
     active_parcel,
     archived_delivered_parcel,
+    named_parcel,
     outgoing_parcel,
 )
 
@@ -58,10 +59,9 @@ async def _setup(
     return entry
 
 
-async def _call(hass, data: dict) -> None:
-    with patch(
-        f"{CLIENT}.async_get_parcels", new=AsyncMock(return_value=[active_parcel()])
-    ):
+async def _call(hass, data: dict, parcels: list[dict] | None = None) -> None:
+    parcels = [active_parcel()] if parcels is None else parcels
+    with patch(f"{CLIENT}.async_get_parcels", new=AsyncMock(return_value=parcels)):
         await hass.services.async_call(DOMAIN, "update_contents", data, blocking=True)
         await hass.async_block_till_done()
         # A refresh requested inside the debouncer's cooldown runs after it.
@@ -99,6 +99,18 @@ async def test_update_contents_without_text_clears(hass):
     await _call(hass, {CONF_TRACKING_CODE: ACTIVE_CODE})
 
     assert _contents(entry, ACTIVE_CODE) is None
+
+
+async def test_update_contents_wins_over_the_name_from_the_app(hass):
+    named = [named_parcel()]
+    entry = await _setup(hass, parcels=named)
+    assert _contents(entry, ACTIVE_CODE) == "Birthday present"
+
+    await _call(hass, {CONF_TRACKING_CODE: ACTIVE_CODE, "contents": "Shoes"}, named)
+    assert _contents(entry, ACTIVE_CODE) == "Shoes"
+
+    await _call(hass, {CONF_TRACKING_CODE: ACTIVE_CODE}, named)
+    assert _contents(entry, ACTIVE_CODE) == "Birthday present"
 
 
 async def test_update_contents_normalizes_the_code(hass):

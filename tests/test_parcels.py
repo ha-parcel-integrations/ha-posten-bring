@@ -37,6 +37,7 @@ from .payloads import (
     archived_returning_parcel,
     archived_unknown_parcel,
     event,
+    named_parcel,
     outgoing_parcel,
     pickup_parcel,
     returning_parcel,
@@ -284,6 +285,7 @@ def test_capabilities_match_what_normalize_parcel_actually_returns():
     active = normalize_parcel(active_parcel())
     pickup = normalize_parcel(pickup_parcel())
     with_history = normalize_parcel(archived_delivered_parcel(), include_history=True)
+    named = normalize_parcel(named_parcel())
 
     if "weight" in CAPABILITIES:
         assert delivered["weight"] is not None
@@ -297,6 +299,8 @@ def test_capabilities_match_what_normalize_parcel_actually_returns():
         assert delivered["url"] is not None
     if "history" in CAPABILITIES:
         assert with_history["history"] is not None
+    if "contents" in CAPABILITIES:
+        assert named["contents"] is not None
 
 
 def test_normalize_delivered_at_ignores_a_later_added_by_user_event():
@@ -400,6 +404,34 @@ def test_normalize_missing_nested_objects_stay_none():
     assert parcel["pickup_point"] is None
     assert parcel["weight"] is None
     assert parcel["dimensions"] is None
+
+
+def test_normalize_contents_is_the_name_from_the_app():
+    assert normalize_parcel(named_parcel())["contents"] == "Birthday present"
+
+
+def test_normalize_contents_is_none_for_a_parcel_without_a_name():
+    """The payload leaves the key out entirely on a parcel nobody named."""
+    raw = active_parcel()
+    assert "userChosenName" not in raw
+    assert normalize_parcel(raw)["contents"] is None
+
+
+@pytest.mark.parametrize(
+    ("name", "expected"),
+    [
+        ("  Birthday \n present ", "Birthday present"),
+        ("x" * 130, "x" * 120),
+        ("", None),
+        ("   ", None),
+        (None, None),
+        (123, None),
+    ],
+)
+def test_normalize_contents_cleans_the_name_from_the_app(name, expected):
+    raw = named_parcel()
+    raw["userChosenName"] = name
+    assert normalize_parcel(raw)["contents"] == expected
 
 
 def test_normalize_keeps_raw_payload():

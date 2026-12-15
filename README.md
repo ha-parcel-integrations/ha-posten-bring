@@ -44,7 +44,7 @@ Confirmed working for **Norway, Sweden and Denmark**.
 - Read-only **Deliveries** calendar with the expected delivery windows
 - Events + device triggers for no-code automations (registered, status changed, delivered, delivery time changed — plus the outgoing pair)
 - Opt-in per-parcel status history
-- A note on what is in a parcel, set with `posten_bring.update_contents`; it titles the calendar event and shows on the next-delivery sensor
+- The name you gave a parcel in the Posten or Bring app, or your own note set with `posten_bring.update_contents`, as the parcel's `contents`; it titles the calendar event and shows on the next-delivery sensor
 - Manual refresh button and a diagnostic last-update sensor
 
 ## Requirements
@@ -176,7 +176,7 @@ Every payload is the full normalised parcel plus the hub's `device_id`. Events a
 
 Parcels come from your account, so there is no service to track one. With several accounts the note goes to every account that lists the code; set `config_entry_id` to pick one, which is also needed for a code no account lists yet.
 
-The `contents` text is stored locally, never sent to Posten Bring, and fills the parcel's `contents` field; it titles the parcel's calendar event and shows on the next-delivery sensor.
+A parcel's `contents` is the name you gave it in the Posten or Bring app, and empty when it has none. Text you set with `posten_bring.update_contents` is shown instead of that name; clear it to go back to the name from the app. Your text is stored locally and never sent to Posten Bring. `contents` titles the parcel's calendar event and shows on the next-delivery sensor.
 
 ## Examples
 

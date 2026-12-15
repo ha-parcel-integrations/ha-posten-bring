@@ -30,6 +30,7 @@ from .const import (
     PUBLIC_TRACKING_URL,
     ParcelStatus,
 )
+from .contents import clean_contents
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -466,7 +467,9 @@ def normalize_parcel(raw: dict, *, include_history: bool = False) -> dict:
         "barcode": barcode,
         "sender": sender.get("name") if isinstance(sender, dict) else None,
         "receiver": recipient.get("name") if isinstance(recipient, dict) else None,
-        "contents": None,
+        # The name the user gave the parcel in the Posten/Bring app; the key is
+        # absent on a parcel without one.
+        "contents": clean_contents(raw.get("userChosenName")),
         "status": status,
         "raw_status": raw_status,
         "delivered": delivered,
