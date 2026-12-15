@@ -43,6 +43,7 @@ async def test_diagnostics_redacts_and_counts(hass):
             "raw": {
                 "parcelNumber": "PB123456789NO",
                 "recipient": {"name": "Jane Doe", "address": "Coolsingel 1"},
+                "userChosenName": "Running shoes",
             },
         }
     ]
@@ -66,6 +67,7 @@ async def test_diagnostics_redacts_and_counts(hass):
     assert result["incoming"][0]["receiver"] == "**REDACTED**"
     assert result["incoming"][0]["contents"] == "**REDACTED**"
     assert result["incoming"][0]["raw"]["recipient"] == "**REDACTED**"
+    assert result["incoming"][0]["raw"]["userChosenName"] == "**REDACTED**"
     # non-identifying fields survive, or the diagnostics would be useless
     assert result["incoming"][0]["status"] == "in_transit"
 

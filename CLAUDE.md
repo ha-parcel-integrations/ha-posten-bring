@@ -162,6 +162,12 @@ Outgoing events are deliberately narrower than incoming's — only
 `delivery_time_changed` — matching the rest of the suite's account-based
 outgoing model.
 
+**`contents` is the name the user set in the app.** The inbox returns it as
+`userChosenName` and leaves the key out on a parcel without one (seen on a real
+account). `normalize_parcel` runs it through `clean_contents`; the coordinator's
+`update_contents` overlay still wins, per the contract's precedence. It is free
+text a person typed, so `userChosenName` stays in `TO_REDACT`.
+
 **`ProductName` is preserved raw, never validated.** A live capture returned
 a value (`pickup_parcel_bulk`) outside the previously-assumed closed set —
 treat it as free text everywhere, including diagnostics.

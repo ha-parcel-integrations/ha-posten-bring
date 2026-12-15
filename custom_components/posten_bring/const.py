@@ -44,10 +44,19 @@ KNOWN_CAPABILITIES = frozenset(
 )
 
 # Posten Bring's inbox reports weight/dimensions, a delivery window, a pickup
-# point and a per-parcel event history. Reflected here so the docs site's
-# comparison table stays honest — keep in sync with parcels.py.
+# point, a per-parcel event history and the name the user gave the parcel in the
+# app (``contents``). Reflected here so the docs site's comparison table stays
+# honest — keep in sync with parcels.py.
 CAPABILITIES = frozenset(
-    {"weight", "dimensions", "delivery_window", "pickup_point", "url", "history"}
+    {
+        "weight",
+        "dimensions",
+        "delivery_window",
+        "pickup_point",
+        "url",
+        "history",
+        "contents",
+    }
 )
 
 # ---------------------------------------------------------------------------
