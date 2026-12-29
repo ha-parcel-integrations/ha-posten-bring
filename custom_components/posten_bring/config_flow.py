@@ -20,7 +20,7 @@ No stable account identifier is available from this API to key a
 profile call — the build plan explicitly rules out any endpoint beyond the
 inbox). This flow therefore does not call ``async_set_unique_id`` /
 ``_abort_if_unique_id_configured`` for new entries — a deliberate,
-documented gap, not an oversight (see CLAUDE.md).
+documented gap, not an oversight (see AGENTS.md).
 """
 
 from __future__ import annotations
