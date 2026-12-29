@@ -59,11 +59,10 @@ _RETURNING_EVENT_TYPES = {"return", "delivered_sender"}
 _PICKUP_EVENT_TYPES = {"ready_for_pick_up"}
 _PICKUP_PRODUCT_PREFIX = "pickup_parcel"
 
-# Directions seen on the wire (live-confirmed: "receive"). "send" is the
-# documented outgoing counterpart; anything else falls back to incoming with
-# a one-shot warning rather than being silently dropped.
+# Both seen on real parcels. Anything else falls back to incoming with a
+# one-shot warning rather than being silently dropped.
 DIRECTION_INCOMING = "receive"
-DIRECTION_OUTGOING = "send"
+DIRECTION_OUTGOING = "sent"
 
 _ZONE = ZoneInfo("Europe/Oslo")
 
@@ -399,10 +398,10 @@ def tracking_url(barcode: str | None) -> str | None:
 
 
 def parcel_direction(raw: dict) -> str:
-    """Return the normalised direction ("receive"/"send") for a raw parcel.
+    """Return the normalised direction ("receive"/"sent") for a raw parcel.
 
     Unrecognised values default to incoming with a one-shot warning rather
-    than being dropped — see ``direction`` in posten-bring.md's live capture.
+    than being dropped.
     """
     direction = str(raw.get("direction") or "").strip().lower()
     if direction in (DIRECTION_INCOMING, DIRECTION_OUTGOING):

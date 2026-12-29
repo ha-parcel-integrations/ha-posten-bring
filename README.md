@@ -125,7 +125,7 @@ Standard HA removal applies: **Settings → Devices & Services → Posten Bring 
 | `sensor.posten_bring_<account>_parcel_<barcode>` | One per tracked parcel; state is the canonical status, attributes carry the full normalised parcel |
 | `sensor.posten_bring_<account>_next_delivery` | Earliest expected delivery moment across all active incoming parcels |
 | `sensor.posten_bring_<account>_delivered_parcels` | Recently delivered incoming parcels (see the retention option) |
-| `sensor.posten_bring_<account>_outgoing_parcels` | Number of active outgoing parcels (`direction: send`) |
+| `sensor.posten_bring_<account>_outgoing_parcels` | Number of active outgoing parcels (`direction: sent`) |
 | `sensor.posten_bring_<account>_outgoing_delivered_parcels` | Recently delivered outgoing parcels |
 | `sensor.posten_bring_<account>_awaiting_pickup` | Parcels ready for collection at a pickup point |
 | `sensor.posten_bring_<account>_en_route_to_pickup_point` | Incoming parcels on their way to a pickup point that have not arrived yet |

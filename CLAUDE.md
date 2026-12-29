@@ -152,7 +152,7 @@ has no `pickup_point` unless the block survives.
 
 **Incoming and outgoing come from the same inbox call.** The single
 `POST parcel-api/v1/parcel` response already carries both directions via the
-`direction` field (`receive`/`send`); `coordinator.py` splits one fetched
+`direction` field (`receive`/`sent`, both seen on real parcels); `coordinator.py` splits one fetched
 list into `data`/`delivered` (incoming) and `outgoing`/`delivered_outgoing`
 rather than needing two coordinators. An unrecognised `direction` value
 defaults to incoming with a one-shot warning rather than being dropped.

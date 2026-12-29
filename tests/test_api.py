@@ -384,7 +384,7 @@ async def test_get_parcels_includes_outgoing_direction_untouched():
     session = _session_returning((200, inbox_page([outgoing_parcel()])))
     client = PostenBringApiClient(session, _oauth_stub())
     parcels = await client.async_get_parcels()
-    assert parcels[0]["direction"] == "send"
+    assert parcels[0]["direction"] == "sent"
 
 
 async def test_get_parcels_propagates_network_error():

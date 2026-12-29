@@ -167,7 +167,7 @@ def test_archived_with_no_events_at_all_is_unknown():
 
 def test_parcel_direction_incoming_and_outgoing():
     assert parcel_direction({"direction": "receive"}) == "receive"
-    assert parcel_direction({"direction": "send"}) == "send"
+    assert parcel_direction({"direction": "sent"}) == "sent"
 
 
 def test_parcel_direction_is_case_insensitive():
@@ -451,7 +451,7 @@ def test_normalize_incoming_and_outgoing_direction():
     incoming = normalize_parcel(active_parcel())
     outgoing = normalize_parcel(outgoing_parcel())
     assert incoming["raw"]["direction"] == "receive"
-    assert outgoing["raw"]["direction"] == "send"
+    assert outgoing["raw"]["direction"] == "sent"
     # normalize_parcel itself doesn't drop direction-specific fields — the
     # coordinator is what splits by direction.
     assert outgoing["status"] == incoming["status"]

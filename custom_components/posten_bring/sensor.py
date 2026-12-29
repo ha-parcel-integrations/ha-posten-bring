@@ -303,7 +303,7 @@ class PostenBringLastUpdateSensor(
 class PostenBringOutgoingParcelsSensor(
     CoordinatorEntity[PostenBringCoordinator], SensorEntity
 ):
-    """Summary sensor: count of active outgoing (``direction: send``) parcels."""
+    """Summary sensor: count of active outgoing (``direction: sent``) parcels."""
 
     _attr_has_entity_name = True
     _attr_translation_key = "outgoing_parcels"
@@ -331,7 +331,7 @@ class PostenBringOutgoingParcelsSensor(
 class PostenBringOutgoingDeliveredParcelsSensor(
     CoordinatorEntity[PostenBringCoordinator], SensorEntity
 ):
-    """Summary sensor: count of delivered outgoing (``direction: send``) parcels."""
+    """Summary sensor: count of delivered outgoing (``direction: sent``) parcels."""
 
     _attr_has_entity_name = True
     _attr_translation_key = "outgoing_delivered_parcels"

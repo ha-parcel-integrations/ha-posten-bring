@@ -120,7 +120,7 @@ class PostenBringCoordinator(DataUpdateCoordinator[list[dict]]):
 
     ``coordinator.data`` is active incoming parcels, ``self.delivered`` the
     delivered incoming ones. ``self.outgoing``/``self.delivered_outgoing``
-    are the ``direction: "send"`` counterparts.
+    are the ``direction: "sent"`` counterparts.
     """
 
     config_entry: ConfigEntry

@@ -141,9 +141,9 @@ def archived_unknown_parcel(number: str = ARCHIVED_UNKNOWN_NUMBER) -> dict:
 
 
 def outgoing_parcel(number: str = OUTGOING_NUMBER) -> dict:
-    """An outgoing ("send") parcel, still underway."""
+    """An outgoing ("sent") parcel, still underway."""
     parcel = active_parcel(number)
-    parcel["direction"] = "send"
+    parcel["direction"] = "sent"
     return parcel
 
 
