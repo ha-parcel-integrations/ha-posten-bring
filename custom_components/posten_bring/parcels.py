@@ -58,6 +58,7 @@ _RETURNING_EVENT_TYPES = {"return", "delivered_sender"}
 # parcel is waiting at a pickup point, and the pickup product names.
 _PICKUP_EVENT_TYPES = {"ready_for_pick_up"}
 _PICKUP_PRODUCT_PREFIX = "pickup_parcel"
+_MAILBOX_DELIVERY_TYPE = "mailbox_delivery"
 
 # Both seen on real parcels. Anything else falls back to incoming with a
 # one-shot warning rather than being silently dropped.
@@ -196,8 +197,23 @@ def _derive_status_from_events(
     return ParcelStatus.UNKNOWN
 
 
+def _is_delivered_in_mailbox(events: list[Any]) -> bool:
+    """Whether a mailbox parcel's delivery is newer than any pickup or return event."""
+    latest = _most_recent_event_of_types(
+        events, _CONCLUSIVE_EVENT_TYPES | _PICKUP_EVENT_TYPES
+    )
+    return (
+        latest is not None
+        and str(latest.get("type") or "").lower() in _DELIVERED_EVENT_TYPES
+    )
+
+
 def map_parcel_status(
-    raw_status: str | None, events: list[Any] | None, *, barcode: str | None = None
+    raw_status: str | None,
+    events: list[Any] | None,
+    *,
+    barcode: str | None = None,
+    delivery_type: str | None = None,
 ) -> ParcelStatus:
     """Map the item-level ``status`` (case-insensitively) to a canonical status."""
     if not raw_status:
@@ -205,6 +221,13 @@ def map_parcel_status(
     normalized = raw_status.strip().lower()
     if normalized in _ARCHIVED_STATUSES:
         return _derive_status_from_events(events or [], barcode=barcode)
+    # A parcel already in the mailbox stays "collectable" until it is archived.
+    if (
+        normalized == "collectable"
+        and str(delivery_type or "").lower() == _MAILBOX_DELIVERY_TYPE
+        and _is_delivered_in_mailbox(events or [])
+    ):
+        return ParcelStatus.DELIVERED
     mapped = _STATUS_MAP.get(normalized)
     if mapped is not None:
         return mapped
@@ -422,14 +445,16 @@ def normalize_parcel(raw: dict, *, include_history: bool = False) -> dict:
     raw_status = raw.get("status")
     raw_events = raw.get("events")
     events: list[Any] = raw_events if isinstance(raw_events, list) else []
-    status = map_parcel_status(raw_status, events, barcode=barcode)
+    delivery = raw.get("delivery") or {}
+    delivery = delivery if isinstance(delivery, dict) else {}
+    status = map_parcel_status(
+        raw_status, events, barcode=barcode, delivery_type=delivery.get("type")
+    )
     delivered = status is ParcelStatus.DELIVERED
 
     sender = raw.get("sender") or {}
     recipient = raw.get("recipient") or {}
 
-    delivery = raw.get("delivery") or {}
-    delivery = delivery if isinstance(delivery, dict) else {}
     planned_from, planned_to = planned_for_status(status, *_delivery_window(delivery))
 
     pickup_point = raw.get("pickupPoint") or {}

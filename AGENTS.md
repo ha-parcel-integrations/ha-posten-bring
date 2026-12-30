@@ -127,6 +127,13 @@ type: `delivered`/`delivered_bag_on_door` → `delivered`,
 one-shot warning naming the barcode. This mapping is unconfirmed until a real
 payload shows an archived, delivered item — see the research doc.
 
+**A delivered mailbox parcel stays `collectable`** (seen on a real parcel,
+#15). When `delivery.type` is `mailbox_delivery` and the newest
+delivered/returning/`ready_for_pick_up` event is a delivery, it maps to
+`delivered`. Other delivery types keep `at_pickup_point`: whether a
+`delivered` event can mean "arrived at the pickup point" there is unconfirmed,
+and hiding a waiting parcel is the worse mistake.
+
 **`out_for_delivery` and `problem` are unreachable from a real Posten Bring
 status.** Per CONVENTIONS.md's status-vocabulary section, this is the
 explicit exemption: the item-level vocabulary

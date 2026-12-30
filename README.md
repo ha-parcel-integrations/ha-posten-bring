@@ -143,7 +143,7 @@ The `status` field is the carrier-agnostic enum shared by the whole integration 
 | `registered` | Announced, not yet handed to the carrier (`notified`) |
 | `in_transit` | In the sorting network (`underway`) |
 | `at_pickup_point` | Waiting for you at a pickup location (`collectable`) |
-| `delivered` | Delivered — derived from the parcel's event history, since Posten Bring's own item status has no dedicated "delivered" value |
+| `delivered` | Delivered — derived from the parcel's event history, since Posten Bring's own item status has no dedicated "delivered" value. A mailbox parcel counts as delivered as soon as that event is there, even while its item status is still `collectable` |
 | `returning` | Going back to the sender (`return_underway` / `return_collectable`, or an archived parcel whose latest event is a return) |
 | `unknown` | Not yet scanned, or a status we have not mapped yet |
 

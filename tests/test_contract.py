@@ -17,6 +17,7 @@ from .payloads import (
     archived_delivered_parcel,
     archived_returning_parcel,
     archived_unknown_parcel,
+    mailbox_delivered_parcel,
     pickup_parcel,
     returning_parcel,
 )
@@ -68,6 +69,7 @@ SAMPLES = {
     "active": active_parcel,
     "at_pickup_point": pickup_parcel,
     "collected": archived_delivered_parcel,
+    "mailbox_delivered": mailbox_delivered_parcel,
     "rerouted": _rerouted,
     "returning": returning_parcel,
     "archived_returning": archived_returning_parcel,

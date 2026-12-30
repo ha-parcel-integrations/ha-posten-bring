@@ -37,6 +37,7 @@ from .payloads import (
     archived_returning_parcel,
     archived_unknown_parcel,
     event,
+    mailbox_delivered_parcel,
     named_parcel,
     outgoing_parcel,
     pickup_parcel,
@@ -343,6 +344,33 @@ def test_normalize_archived_bag_on_door_parcel():
     parcel = normalize_parcel(archived_bag_on_door_parcel())
     assert parcel["status"] == ParcelStatus.DELIVERED
     assert parcel["delivered"] is True
+
+
+def test_normalize_collectable_mailbox_parcel_with_delivered_event():
+    parcel = normalize_parcel(mailbox_delivered_parcel())
+    assert parcel["status"] == ParcelStatus.DELIVERED
+    assert parcel["delivered"] is True
+    assert parcel["delivered_at"] == "2026-04-29T13:12:42Z"
+    assert parcel["pickup"] is False
+    assert parcel["raw_status"] == "collectable"
+
+
+def test_collectable_mailbox_parcel_without_delivered_event_stays_at_pickup_point():
+    raw = mailbox_delivered_parcel()
+    raw["events"] = raw["events"][:-1]
+    assert normalize_parcel(raw)["status"] == ParcelStatus.AT_PICKUP_POINT
+
+
+def test_collectable_mailbox_parcel_moved_to_a_pickup_point_later_waits_there():
+    raw = mailbox_delivered_parcel()
+    raw["events"].append(event("ready_for_pick_up", "2026-04-30T08:00:00Z"))
+    assert normalize_parcel(raw)["status"] == ParcelStatus.AT_PICKUP_POINT
+
+
+def test_collectable_parcel_outside_the_mailbox_ignores_a_delivered_event():
+    raw = mailbox_delivered_parcel()
+    raw["delivery"]["type"] = "home_delivery"
+    assert normalize_parcel(raw)["status"] == ParcelStatus.AT_PICKUP_POINT
 
 
 def test_normalize_archived_unknown_parcel():

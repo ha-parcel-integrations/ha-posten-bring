@@ -80,6 +80,23 @@ def pickup_parcel(number: str = PICKUP_NUMBER) -> dict:
     return parcel
 
 
+def mailbox_delivered_parcel(number: str = "PB888888888NO") -> dict:
+    """A parcel already in the mailbox that the carrier still calls "collectable"."""
+    parcel = active_parcel(number)
+    parcel.update(
+        {
+            "status": "collectable",
+            "productName": "parcel_in_mailbox",
+            "events": [
+                *parcel["events"],
+                event("delivered", "2026-04-29T13:12:42Z"),
+            ],
+        }
+    )
+    parcel["delivery"]["type"] = "mailbox_delivery"
+    return parcel
+
+
 def returning_parcel(number: str = "PB666666666NO") -> dict:
     """A "return_underway" parcel."""
     parcel = active_parcel(number)
